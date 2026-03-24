@@ -4,7 +4,7 @@ Minimal Go auth sidecar for header-based request authorization.
 
 It exposes two endpoints:
 
-- `GET /auth`: returns `200 ok` when `Authorization` matches `Bearer $VLLM_API_KEY`, otherwise `401 unauthorized`
+- `GET /auth`: returns `200 ok` when `Authorization` matches `Bearer $API_KEY`, otherwise `401 unauthorized`
 - `GET /healthz`: returns `200 ok`
 
 The service is intended for reverse-proxy `auth_request` style deployments where another component forwards the incoming `Authorization` header and uses the response status as the authorization decision.
@@ -13,8 +13,9 @@ The service is intended for reverse-proxy `auth_request` style deployments where
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
-| `VLLM_API_KEY` | yes | none | Expected bearer token value |
+| `API_KEY` | yes | none | Expected bearer token value |
 | `LISTEN_ADDR` | no | `:8080` | HTTP listen address |
+| `DEBUG_REQUEST_LOG` | no | `false` | Log whether each `/auth` request succeeded or failed |
 
 ## Local development
 
@@ -25,7 +26,8 @@ Requirements:
 Run locally:
 
 ```bash
-export VLLM_API_KEY=replace-me
+export API_KEY=replace-me
+export DEBUG_REQUEST_LOG=true
 go run .
 ```
 
@@ -55,7 +57,7 @@ Run:
 
 ```bash
 podman run --rm -p 8080:8080 \
-  -e VLLM_API_KEY=replace-me \
+  -e API_KEY=replace-me \
   ghcr.io/taranis-ai/forward-service-auth:dev
 ```
 
